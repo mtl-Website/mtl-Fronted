@@ -11,13 +11,15 @@ function run(){
  function finish(){host.classList.add('covered','done');site.inert=false;site.classList.add('entering');hide=setTimeout(()=>host.hidden=true,350)}
  function tick(now){
  const t=(now-start)/1000;g.removeAttribute('transform');ps.forEach(p=>{p.removeAttribute('d');p.removeAttribute('transform')});
- const three=[-100,0,100],seven=[-300,-200,-100,0,100,200,300];
+ const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
  function letters(pairs,u,a,b){pairs.forEach((p,i)=>{ps[i].setAttribute('d',draw(p,u));ps[i].setAttribute('transform','translate('+((a[i]||0)*(1-u)+(b[i]||0)*u)+' 0)')})}
  function palm(u,angle=0,zoom=1){ps[0].setAttribute('d',curve(hp.map((p,i)=>[p[0]*(1-u)+fist[i][0]*u,p[1]*(1-u)+fist[i][1]*u])));g.setAttribute('transform','rotate('+angle+') scale('+(2.35*zoom)+')')}
  if(t<2){const n=t*12,j=Math.min(23,Math.floor(n));letters(trans[j],ease(n-j),three,three)}
  else if(t<2.8)letters(heldM,0,three,three);
- else if(t<3.7)letters(web,ease((t-2.8)/.9),[-100,-100,0,0,0,100,100],seven);
+ else if(t<3.7)letters(web,ease((t-2.8)/.9),[-83,-83,0,0,0,83,83],seven);
  else if(t<4.8)letters(heldW,0,seven,seven);
+ else if(t<7){const i=Math.min(videoFrames.length-1,Math.floor(t*60));const k=1+.5*ease((t-4.8)/.55);ps[0].setAttribute('d',videoFrames[i]);ps[0].setAttribute('transform','scale('+k+') translate(-960 -540)');}
+ else if(t<7.8){const u=ease((t-7)/.8);const pts=hp.map(([x,y],i)=>{const delay=Math.max(0,Math.min(.32,(x+55)/110*.32));const v=ease((u-delay)/(1-delay));return [x+(fist[i][0]-x)*v,y+(fist[i][1]-y)*v]});ps[0].setAttribute('d',curve(pts));g.setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+') scale('+(3.525-.65*u)+')');}
  else if(t<8.55){const i=Math.min(videoFrames.length-1,Math.floor(t*60));ps[0].setAttribute('d',videoFrames[i]);ps[0].setAttribute('transform','translate(-960 -540)');}
  if(t>=8.55){finish();return}frame=requestAnimationFrame(tick)
  }frame=requestAnimationFrame(tick)
