@@ -18,10 +18,11 @@ function run(){
  const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
  function letters(pairs,u,a,b){
  const boxes=pairs.map((p,i)=>{const el=ps[i];el.setAttribute('d',draw(p,u));el.removeAttribute('transform');return el.getBBox()});
- const gap=10;
- const width=boxes.reduce((sum,b)=>sum+b.width,0)+gap*Math.max(0,boxes.length-1);
+ const gap=innerWidth<600?14:12;
+ const active=boxes.map((box,i)=>({box,i,weight:Math.min(1,box.width/20)}));
+ const width=active.reduce((sum,o,i)=>sum+o.box.width+(i?gap*Math.min(o.weight,active[i-1].weight):0),0);
  let cursor=-width/2;
- boxes.forEach((box,i)=>{ps[i].setAttribute('transform','translate('+(cursor-box.x)+' 0)');cursor+=box.width+gap});
+ active.forEach(({box,i,weight},j)=>{if(j)cursor+=gap*Math.min(weight,active[j-1].weight);ps[i].setAttribute('transform','translate('+(cursor-box.x)+' 0)');cursor+=box.width});
  g.setAttribute('transform','scale('+Math.min(profile().scale,1100/Math.max(width,1))+')');
  }
  function palm(u,angle=0,zoom=1){ps[0].setAttribute('d',curve(hp.map((p,i)=>[p[0]*(1-u)+fist[i][0]*u,p[1]*(1-u)+fist[i][1]*u])));g.setAttribute('transform','rotate('+angle+') scale('+(2.35*zoom)+')')}
@@ -32,7 +33,7 @@ function run(){
  else if(t<5.35){const u=ease((t-4.8)/.55);letters(gather,u,seven,[]);const k=3.525;ps.forEach((p,i)=>{if(i===3){p.setAttribute('transform','scale('+(1+(k-1)*u)+')');}else{const x=seven[i]*(1-u);p.setAttribute('transform','translate('+x+' 0) scale('+(1-u)+')')}});}
  else if(t<7){const q=(t-5.35)/1.65;palm(0,5*Math.sin(q*Math.PI*6)*Math.sin(q*Math.PI),1.5);}
  else if(t<7.8){const u=ease((t-7)/.8);const pts=hp.map(([x,y],i)=>{const delay=Math.max(0,Math.min(.25,(x+55)/110*.25));const v=ease((u-delay)/(1-delay));return [x+(fist[i][0]-x)*v,y+(fist[i][1]-y)*v]});ps[0].setAttribute('d',curve(pts));g.setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+') scale('+(3.525-.65*u)+')');}
- else if(t<8.55){const u=ease((t-7.8)/.65);const zoom=Math.exp(Math.log(80)*u);palm(1,0,2.875/2.35*zoom);if(u>.78)host.classList.add('covered');}
+ else if(t<8.55){const u=ease((t-7.8)/.65);const zoom=Math.exp(Math.log(80)*u);palm(1,0,2.875/2.35*zoom);if(u>.65)host.classList.add('covered');}
  if(t>=8.55){finish();return}frame=requestAnimationFrame(tick)
  }catch(error){console.error(error);finish()}}frame=requestAnimationFrame(tick)
 }
