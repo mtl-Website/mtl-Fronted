@@ -10,4 +10,4 @@
 
 #home .hero-eye{width:80vw;max-width:none;max-height:80svh;height:auto}#home .eye-aperture{animation-play-state:paused}#site.entering .eye-aperture{animation-play-state:running}@media(max-height:500px) and (orientation:landscape){#home .hero-eye{width:80vw;max-height:80svh}}
 
-#home .eye-aperture,#site.entering .eye-aperture{animation:none!important;opacity:inherit}
+#home .eye-aperture,#site.entering .eye-aperture{animation:none!important}
