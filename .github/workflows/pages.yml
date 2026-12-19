@@ -17,8 +17,7 @@ jobs:
           persist-credentials: false
       - name: Validate JavaScript and prepare site
         run: |
-          node --input-type=module --check < src/main.js
-          for file in src/*.js; do node --input-type=module --check < "$file"; done
+          find src -name "*.js" -type f -exec sh -c 'for file do node --input-type=module --check < "$file" || exit 1; done' sh {} +
           mkdir -p _site
           cp index.html _site/
           cp -r src _site/
