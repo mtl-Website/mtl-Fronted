@@ -36,6 +36,8 @@ jobs:
           test -s _site/favicon.ico
           cp src/hand-icon.svg _site/favicon.svg
           cp _site/favicon-32.png _site/favicon-v4.png
+          rsvg-convert -w 64 -h 64 src/hand-icon.svg -o _site/favicon-ios-v5.png
+          cp _site/apple-touch-icon.png _site/apple-touch-icon-v5.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
