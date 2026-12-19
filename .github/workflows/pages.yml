@@ -29,6 +29,11 @@ jobs:
           test -s _site/assets/intro-running.mp4
           ffmpeg -hide_banner -loglevel error -y -i _site/assets/intro-running.mp4 -vf "fps=12,scale=480:480:force_original_aspect_ratio=decrease:force_divisible_by=2" -c:v libwebp_anim -quality 55 -loop 0 -an _site/assets/intro-running-fallback.webp
           test -s _site/assets/intro-running-fallback.webp
+          if ! command -v rsvg-convert >/dev/null; then sudo apt-get update && sudo apt-get install -y librsvg2-bin; fi
+          rsvg-convert -w 32 -h 32 src/hand-icon.svg -o _site/favicon-32.png
+          rsvg-convert -w 180 -h 180 src/hand-icon.svg -o _site/apple-touch-icon.png
+          ffmpeg -hide_banner -loglevel error -y -i _site/favicon-32.png _site/favicon.ico
+          test -s _site/favicon.ico
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
