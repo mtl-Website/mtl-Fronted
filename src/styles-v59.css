@@ -1,0 +1,70 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000;color:#f3efe5;font:16px system-ui,sans-serif}a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:24px 5vw;border-bottom:1px solid}header>a{font-size:32px;font-weight:900;text-decoration:none}nav{display:flex;gap:clamp(12px,3vw,40px)}section{padding:8vw 5vw;border-bottom:1px solid}#home{min-height:85svh;display:grid;place-content:center;text-align:center}h1{font-size:clamp(100px,30vw,420px);letter-spacing:-.1em;line-height:.85;margin:24px 0 48px}h2{font-size:clamp(40px,8vw,100px);margin:0 0 32px}article{border-top:1px solid;padding:24px 0}#bio{max-width:65ch;font-size:clamp(20px,3vw,36px)}#intro{position:fixed;inset:0;z-index:10;background:#e7e5d9;display:grid;place-items:center;overflow:hidden;transition:opacity .35s}#intro.done{opacity:0;pointer-events:none}#intro[hidden]{display:none}svg{width:100%;height:100%;display:block}button{color:inherit;font:inherit;background:none;border:1px solid;padding:10px 16px;cursor:pointer} @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}#site{opacity:1}#site.entering{animation:reveal .65s ease both}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#intro.covered{background:#000}#intro.covered svg{visibility:hidden}
+/* Keep the intro background independent of artwork scaling. */
+html,body,#site{background-color:#000}#site{min-height:100svh}#intro{background-color:#e7e5d9;isolation:isolate;width:100%;height:100%;height:100dvh}#intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background-color:transparent}#intro.covered{background-color:#000}#intro.covered svg{visibility:hidden}
+
+/* Preserve authored palette under browser automatic darkening. */
+:root{color-scheme:only light}#intro{color-scheme:only light;background-color:#e7e5d9}#intro.covered{background-color:#000}#site{color-scheme:dark;background-color:#000;color:#f3efe5}
+
+/* Soft peripheral vignette and subtle paper grain, independent of vector artwork. */
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(83,73,55,.13) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z' opacity='.14'/%3E%3C/svg%3E");box-shadow:inset 0 0 65px rgba(65,55,40,.09);opacity:.55}#intro.covered::after{display:none}#intro svg{shape-rendering:geometricPrecision}
+
+#intro{height:100%;height:100dvh;touch-action:none}#intro svg{width:100%;height:100%;max-width:100%;max-height:100%}body:has(#intro:not([hidden]):not(.done)){overflow:hidden}nav{flex-wrap:wrap}#home{overflow:hidden} @media(max-width:600px){header{gap:12px;flex-wrap:wrap}nav{gap:16px}section{padding:48px 5vw}h1{font-size:clamp(80px,30vw,180px)}}
+
+/* CRT screen texture: viewport anchored, never scaled with the SVG artwork. */
+#intro{--crt-pitch:3px;--crt-opacity:.24}
+#intro::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--crt-opacity);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) .65px,transparent 1px,transparent var(--crt-pitch)),repeating-linear-gradient(90deg,rgba(110,45,45,.18) 0px,rgba(45,110,75,.15) 1px,rgba(45,65,130,.15) 2px,transparent 3px);background-size:auto;mix-blend-mode:multiply}
+#intro::after{z-index:1}
+#intro.covered::before{display:none}
+@media(max-width:599px){#intro{--crt-pitch:2px;--crt-opacity:.19}}
+@media(min-width:600px) and (max-width:1099px){#intro{--crt-pitch:2.5px;--crt-opacity:.22}}
+@media(min-width:1920px){#intro{--crt-pitch:3.5px;--crt-opacity:.24}}
+@media(min-resolution:2dppx){#intro::before{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) .5px,transparent .75px,transparent var(--crt-pitch)),repeating-linear-gradient(90deg,rgba(110,45,45,.18) 0px,rgba(45,110,75,.15) .7px,rgba(45,65,130,.15) 1.4px,transparent 2px)}}
+
+/* Analog optical softness, independent of the animation transforms. */
+#intro{--optical-blur:.85px;--halo:1.7px}
+#intro svg{filter:blur(var(--optical-blur)) drop-shadow(0 0 var(--halo) rgba(0,0,0,.28))}
+@media(max-width:599px){#intro{--optical-blur:.55px;--halo:1px}}
+@media(min-width:600px) and (max-width:1099px){#intro{--optical-blur:.7px;--halo:1.3px}}
+@media(min-width:1920px){#intro{--optical-blur:1.1px;--halo:2px}}
+#intro.covered svg{filter:none}
+
+/* Peripheral optical bloom: retain a sharp core, diffuse only outside the silhouette. */
+#intro{--edge-near:2px;--edge-far:6px;--edge-wide:12px}
+#intro svg{filter:drop-shadow(0 0 var(--edge-near) rgba(0,0,0,.34)) drop-shadow(0 0 var(--edge-far) rgba(0,0,0,.19)) drop-shadow(0 0 var(--edge-wide) rgba(0,0,0,.09))}
+@media(max-width:599px){#intro{--edge-near:1px;--edge-far:3px;--edge-wide:6px}}
+@media(min-width:600px) and (max-width:1099px){#intro{--edge-near:1.5px;--edge-far:4.5px;--edge-wide:9px}}
+@media(min-width:1920px){#intro{--edge-near:2.5px;--edge-far:8px;--edge-wide:16px}}
+@media(min-width:2560px){#intro{--edge-near:3px;--edge-far:10px;--edge-wide:20px}}
+#intro.covered svg{filter:none}
+
+/* Wavy CRT raster, with matching tile endpoints. */
+#intro::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22120%22%20viewBox%3D%220%200%20240%20120%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2336342e%22%20stroke-width%3D%22.65%22%20opacity%3D%22.48%22%3E%3Cpath%20d%3D%22M0%200%20C40%20-2.4%2080%20-2.4%20120%200%20S200%202.4%20240%200%22%2F%3E%3Cpath%20d%3D%22M0%203%20C40%200.6000000000000001%2080%200.6000000000000001%20120%203%20S200%205.4%20240%203%22%2F%3E%3Cpath%20d%3D%22M0%206%20C40%203.6%2080%203.6%20120%206%20S200%208.4%20240%206%22%2F%3E%3Cpath%20d%3D%22M0%209%20C40%206.6%2080%206.6%20120%209%20S200%2011.4%20240%209%22%2F%3E%3Cpath%20d%3D%22M0%2012%20C40%209.6%2080%209.6%20120%2012%20S200%2014.4%20240%2012%22%2F%3E%3Cpath%20d%3D%22M0%2015%20C40%2012.6%2080%2012.6%20120%2015%20S200%2017.4%20240%2015%22%2F%3E%3Cpath%20d%3D%22M0%2018%20C40%2015.6%2080%2015.6%20120%2018%20S200%2020.4%20240%2018%22%2F%3E%3Cpath%20d%3D%22M0%2021%20C40%2018.6%2080%2018.6%20120%2021%20S200%2023.4%20240%2021%22%2F%3E%3Cpath%20d%3D%22M0%2024%20C40%2021.6%2080%2021.6%20120%2024%20S200%2026.4%20240%2024%22%2F%3E%3Cpath%20d%3D%22M0%2027%20C40%2024.6%2080%2024.6%20120%2027%20S200%2029.4%20240%2027%22%2F%3E%3Cpath%20d%3D%22M0%2030%20C40%2027.6%2080%2027.6%20120%2030%20S200%2032.4%20240%2030%22%2F%3E%3Cpath%20d%3D%22M0%2033%20C40%2030.6%2080%2030.6%20120%2033%20S200%2035.4%20240%2033%22%2F%3E%3Cpath%20d%3D%22M0%2036%20C40%2033.6%2080%2033.6%20120%2036%20S200%2038.4%20240%2036%22%2F%3E%3Cpath%20d%3D%22M0%2039%20C40%2036.6%2080%2036.6%20120%2039%20S200%2041.4%20240%2039%22%2F%3E%3Cpath%20d%3D%22M0%2042%20C40%2039.6%2080%2039.6%20120%2042%20S200%2044.4%20240%2042%22%2F%3E%3Cpath%20d%3D%22M0%2045%20C40%2042.6%2080%2042.6%20120%2045%20S200%2047.4%20240%2045%22%2F%3E%3Cpath%20d%3D%22M0%2048%20C40%2045.6%2080%2045.6%20120%2048%20S200%2050.4%20240%2048%22%2F%3E%3Cpath%20d%3D%22M0%2051%20C40%2048.6%2080%2048.6%20120%2051%20S200%2053.4%20240%2051%22%2F%3E%3Cpath%20d%3D%22M0%2054%20C40%2051.6%2080%2051.6%20120%2054%20S200%2056.4%20240%2054%22%2F%3E%3Cpath%20d%3D%22M0%2057%20C40%2054.6%2080%2054.6%20120%2057%20S200%2059.4%20240%2057%22%2F%3E%3Cpath%20d%3D%22M0%2060%20C40%2057.6%2080%2057.6%20120%2060%20S200%2062.4%20240%2060%22%2F%3E%3Cpath%20d%3D%22M0%2063%20C40%2060.6%2080%2060.6%20120%2063%20S200%2065.4%20240%2063%22%2F%3E%3Cpath%20d%3D%22M0%2066%20C40%2063.6%2080%2063.6%20120%2066%20S200%2068.4%20240%2066%22%2F%3E%3Cpath%20d%3D%22M0%2069%20C40%2066.6%2080%2066.6%20120%2069%20S200%2071.4%20240%2069%22%2F%3E%3Cpath%20d%3D%22M0%2072%20C40%2069.6%2080%2069.6%20120%2072%20S200%2074.4%20240%2072%22%2F%3E%3Cpath%20d%3D%22M0%2075%20C40%2072.6%2080%2072.6%20120%2075%20S200%2077.4%20240%2075%22%2F%3E%3Cpath%20d%3D%22M0%2078%20C40%2075.6%2080%2075.6%20120%2078%20S200%2080.4%20240%2078%22%2F%3E%3Cpath%20d%3D%22M0%2081%20C40%2078.6%2080%2078.6%20120%2081%20S200%2083.4%20240%2081%22%2F%3E%3Cpath%20d%3D%22M0%2084%20C40%2081.6%2080%2081.6%20120%2084%20S200%2086.4%20240%2084%22%2F%3E%3Cpath%20d%3D%22M0%2087%20C40%2084.6%2080%2084.6%20120%2087%20S200%2089.4%20240%2087%22%2F%3E%3Cpath%20d%3D%22M0%2090%20C40%2087.6%2080%2087.6%20120%2090%20S200%2092.4%20240%2090%22%2F%3E%3Cpath%20d%3D%22M0%2093%20C40%2090.6%2080%2090.6%20120%2093%20S200%2095.4%20240%2093%22%2F%3E%3Cpath%20d%3D%22M0%2096%20C40%2093.6%2080%2093.6%20120%2096%20S200%2098.4%20240%2096%22%2F%3E%3Cpath%20d%3D%22M0%2099%20C40%2096.6%2080%2096.6%20120%2099%20S200%20101.4%20240%2099%22%2F%3E%3Cpath%20d%3D%22M0%20102%20C40%2099.6%2080%2099.6%20120%20102%20S200%20104.4%20240%20102%22%2F%3E%3Cpath%20d%3D%22M0%20105%20C40%20102.6%2080%20102.6%20120%20105%20S200%20107.4%20240%20105%22%2F%3E%3Cpath%20d%3D%22M0%20108%20C40%20105.6%2080%20105.6%20120%20108%20S200%20110.4%20240%20108%22%2F%3E%3Cpath%20d%3D%22M0%20111%20C40%20108.6%2080%20108.6%20120%20111%20S200%20113.4%20240%20111%22%2F%3E%3Cpath%20d%3D%22M0%20114%20C40%20111.6%2080%20111.6%20120%20114%20S200%20116.4%20240%20114%22%2F%3E%3Cpath%20d%3D%22M0%20117%20C40%20114.6%2080%20114.6%20120%20117%20S200%20119.4%20240%20117%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:240px 120px;opacity:.34}
+#intro svg{filter:none}
+@media(max-width:599px){#intro::before{background-size:160px 80px;opacity:.29}}
+@media(min-width:600px) and (max-width:1099px){#intro::before{background-size:200px 100px;opacity:.32}}
+@media(min-width:1920px){#intro::before{background-size:320px 160px}}
+@media(min-width:2560px){#intro::before{background-size:400px 200px}}
+
+/* Fine two-axis moire mesh, preserving aspect ratio on every viewport. */
+#intro::before{background-image:url("./crt-moire.svg");background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.55}
+@media(orientation:landscape){#intro::before{background-size:100% auto}}
+@media(max-width:599px){#intro::before{background-size:auto 100%;opacity:.48}}
+#intro.covered::before{display:none}
+
+#binary-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#000;opacity:.32;font:500 clamp(7px,.65vw,11px)/1.65 monospace;letter-spacing:.12em;mask-image:radial-gradient(ellipse,transparent 30%,#000 72%)}
+.binary-track{position:absolute;top:-100%;height:200%;width:25%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;animation:binary-drift 16s linear infinite}
+.binary-track:nth-child(2){left:25%;animation-direction:reverse;animation-duration:20s}.binary-track:nth-child(3){left:50%;animation-duration:18s}.binary-track:nth-child(4){left:75%;animation-direction:reverse;animation-duration:24s}
+@keyframes binary-drift{to{transform:translateY(50%)}}#intro svg{z-index:1}#intro.covered #binary-field,#intro.done #binary-field{display:none}@media(max-width:599px){#binary-field{font-size:7px;opacity:.28}}@media(prefers-reduced-motion:reduce){.binary-track{animation:none}}
+
+#binary-field .binary-fragment{position:absolute;left:0;top:0;white-space:nowrap;display:block;will-change:transform;line-height:1.2}
+
+/* Fixed viewport texture: no aspect-ratio stretching or uncovered bands. */
+#intro::before{background-image:url("./crt-moire.svg");background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.38;mix-blend-mode:multiply;z-index:3}
+@media(orientation:landscape){#intro::before{background-size:cover}}
+@media(max-width:599px){#intro::before{background-size:cover;opacity:.32}}
+#intro.covered::before,#intro.done::before{display:none}
+#binary-field{z-index:0;opacity:.44}#intro svg{z-index:1}
+
+#binary-field{mask-image:none;-webkit-mask-image:none;opacity:.68;z-index:0}#binary-field canvas{display:block;width:100%;height:100%}#intro svg{background:transparent;z-index:1}
+
+#binary-field{opacity:.78;mask-image:none;-webkit-mask-image:none}
