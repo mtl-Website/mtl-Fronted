@@ -9,3 +9,5 @@
 #intro{background:#f3efe5}#intro::after{opacity:.10;mix-blend-mode:multiply}#intro svg{filter:none}
 @media(orientation:portrait){#intro{background:#f3efe5}#intro::after{opacity:.10}}
 #intro.covered{background:#000}#intro.covered::after{visibility:hidden}
+
+#intro svg{filter:url('#motion-grain-v63')}#intro.covered svg{filter:none}
