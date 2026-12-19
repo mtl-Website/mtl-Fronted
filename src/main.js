@@ -1,4 +1,5 @@
 import raw from './svg-originals.js';
+import videoFrames from './frames.js';
 const ns='http://www.w3.org/2000/svg',g=document.querySelector('#motion'),host=document.querySelector('#intro'),site=document.querySelector('#site');const make=()=>document.createElementNS(ns,'path');const shapes={};for(const [key,ds] of Object.entries(raw)){const parts=ds.flatMap(d=>d.match(/M[^M]*/g)||[]);const tmp=make();tmp.setAttribute('d',ds.join(' '));g.append(tmp);const box=tmp.getBBox();tmp.remove();const k=110/Math.max(box.width,box.height);shapes[key]=parts.map(d=>{const p=make();p.setAttribute('d',d);g.append(p);const len=p.getTotalLength();const samples=Array.from({length:64},(_,i)=>{const a=p.getPointAtLength(len*i/64);return [(a.x-box.x-box.width/2)*k,(a.y-box.y-box.height/2)*k]});p.remove();return samples})}const zero=Array.from({length:64},()=>[0,0]);const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};function align(a,b){if(a===zero||b===zero)return b;let best=b,cost=Infinity;for(let j=0;j<64;j++){const q=b.map((_,i)=>b[(i+j)%64]);const d=q.reduce((s,p,i)=>s+(p[0]-a[i][0])**2+(p[1]-a[i][1])**2,0);if(d<cost){cost=d;best=q}}return best}function pair(a,b){const A=shapes[a]||[],B=shapes[b]||[];return Array.from({length:Math.max(A.length,B.length)},(_,i)=>{const p=A[i]||zero,q=B[i]||zero;return [p,align(p,q)]})}function curve(p){return 'M'+p[0].join(' ')+p.map((a,i)=>{const prev=p[(i+63)%64],b=p[(i+1)%64],next=p[(i+2)%64];return 'C'+[a[0]+(b[0]-prev[0])/6,a[1]+(b[1]-prev[1])/6,b[0]-(next[0]-a[0])/6,b[1]-(next[1]-a[1])/6,...b].map(v=>v.toFixed(2)).join(' ')}).join('')+'Z'}function draw(pairs,t){return pairs.map(([a,b])=>curve(a.map((p,i)=>[p[0]+(b[i][0]-p[0])*t,p[1]+(b[i][1]-p[1])*t]))).join('')}const words=['akx','bry','csz','dfn','egp','hqu','ivj','lwo','nse','vti','zab','qfc','rgh','jkd','opx','yuv','sbn','cwi','fqe','gmr','xlh','paz','nse','vti','mtl'];const trans=words.slice(0,-1).map((w,i)=>Array.from(w,(c,j)=>pair(c,words[i+1][j])));const heldM=Array.from('mtl',c=>pair(c,c)),heldW=Array.from('website',c=>pair(c,c)),web=Array.from('website',(c,i)=>pair(({0:'m',3:'t',6:'l'})[i]||'',c)),gather=Array.from('website',(c,i)=>pair(c,i===3?'hand':'')),hand=draw(pair('hand','hand'),0);
 // Original hand contour, with a continuous radial contraction into a rounded fist.
 const hp=shapes.hand[0];const fistPath=make();fistPath.setAttribute('d','M-34 -8 C-34 -20 -25 -27 -12 -26 C-5 -31 6 -31 13 -27 C27 -29 34 -20 35 -8 C39 8 30 25 17 27 C4 30 -15 29 -25 23 C-34 17 -37 5 -34 -8 Z');g.append(fistPath);const fl=fistPath.getTotalLength();let fp=Array.from({length:64},(_,i)=>{const p=fistPath.getPointAtLength(fl*i/64);return [p.x,p.y]});fistPath.remove();const area=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0]},0);if(area(fp)*area(hp)<0)fp.reverse();const fist=align(hp,fp);
@@ -10,19 +11,14 @@ function run(){
  function finish(){host.classList.add('covered','done');site.inert=false;site.classList.add('entering');hide=setTimeout(()=>host.hidden=true,350)}
  function tick(now){
  const t=(now-start)/1000;g.removeAttribute('transform');ps.forEach(p=>{p.removeAttribute('d');p.removeAttribute('transform')});
- const three=[-124,0,124],seven=[-372,-248,-124,0,124,248,372];
+ const three=[-100,0,100],seven=[-300,-200,-100,0,100,200,300];
  function letters(pairs,u,a,b){pairs.forEach((p,i)=>{ps[i].setAttribute('d',draw(p,u));ps[i].setAttribute('transform','translate('+((a[i]||0)*(1-u)+(b[i]||0)*u)+' 0)')})}
  function palm(u,angle=0,zoom=1){ps[0].setAttribute('d',curve(hp.map((p,i)=>[p[0]*(1-u)+fist[i][0]*u,p[1]*(1-u)+fist[i][1]*u])));g.setAttribute('transform','rotate('+angle+') scale('+(2.35*zoom)+')')}
  if(t<2){const n=t*12,j=Math.min(23,Math.floor(n));letters(trans[j],ease(n-j),three,three)}
  else if(t<2.8)letters(heldM,0,three,three);
- else if(t<3.7)letters(web,ease((t-2.8)/.9),[-124,-124,0,0,0,124,124],seven);
- else if(t<4.9)letters(heldW,0,seven,seven);
- else if(t<5.35){const u=ease((t-4.9)/.45);letters(gather,u,seven,[]);ps[3].setAttribute('transform','scale('+(1+1.35*u)+')')}
- else if(t<7){const q=(t-5.35)/1.65;palm(0,5*Math.sin(q*Math.PI*6)*Math.sin(q*Math.PI))}
- else if(t<7.6)palm(ease((t-7)/.6));
- else if(t<7.8)palm(1);
- else if(t<8.45)palm(1,0,Math.exp(Math.log(45)*Math.pow((t-7.8)/.65,2)));
- else {host.classList.add('covered');}
+ else if(t<3.7)letters(web,ease((t-2.8)/.9),[-100,-100,0,0,0,100,100],seven);
+ else if(t<4.8)letters(heldW,0,seven,seven);
+ else if(t<8.55){const i=Math.min(videoFrames.length-1,Math.floor(t*60));ps[0].setAttribute('d',videoFrames[i]);ps[0].setAttribute('transform','translate(-960 -540)');}
  if(t>=8.55){finish();return}frame=requestAnimationFrame(tick)
  }frame=requestAnimationFrame(tick)
 }
