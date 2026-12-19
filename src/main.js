@@ -29,10 +29,8 @@ function run(){
  }
  function palm(u,angle=0,zoom=1){ps[0].setAttribute('d',curve(hp.map((p,i)=>[p[0]*(1-u)+fist[i][0]*u,p[1]*(1-u)+fist[i][1]*u])));g.setAttribute('transform','rotate('+angle+') scale('+(2.35*zoom)+')')}
  if(t<2){const n=t*12,j=Math.min(23,Math.floor(n));letters(trans[j],ease(n-j),three,three)}
- else if(t<2.8)letters(heldM,0,three,three);
- else if(t<3.7)letters(web,ease((t-2.8)/.9),[-83,-83,0,0,0,83,83],seven);
- else if(t<4.8)letters(heldW,0,seven,seven);
- else if(t<5.35){const u=ease((t-4.8)/.55);letters(gather,u,seven,[]);const k=3.525;ps.forEach((p,i)=>{if(i===3){p.setAttribute('transform','scale('+(1+(k-1)*u)+')');}else{const x=seven[i]*(1-u);p.setAttribute('transform','translate('+x+' 0) scale('+(1-u)+')')}});}
+ else if(t<4.8)letters(heldM,0,three,three);
+ else if(t<5.35){const u=ease((t-4.8)/.55);letters(heldM,0,three,three);const layout=ps.slice(0,3).map(p=>p.getAttribute('transform'));const scale=Math.min(profile().scale,1100/Math.max(g.getBBox().width,1));g.removeAttribute('transform');for(let i=0;i<3;i++){const x=Number(layout[i].match(/translate\(([-\d.]+)/)[1])*scale;ps[i].setAttribute('d',draw(pair('mtl'[i],i===1?'hand':''),u));ps[i].setAttribute('transform','translate('+(x*(1-u))+' 0) scale('+(i===1?scale+(3.525-scale)*u:scale*(1-u))+')');}}
  else if(t<7){const q=(t-5.35)/1.65;palm(0,5*Math.sin(q*Math.PI*6)*Math.sin(q*Math.PI),1.5);}
  else if(t<7.8){const u=ease((t-7)/.8);const pts=hp.map(([x,y],i)=>{const delay=Math.max(0,Math.min(.25,(x+55)/110*.25));const v=ease((u-delay)/(1-delay));return [x+(fist[i][0]-x)*v,y+(fist[i][1]-y)*v]});ps[0].setAttribute('d',curve(pts));g.setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+') scale('+(3.525-.65*u)+')');}
  else if(t<8.55){const u=ease((t-7.8)/.65);const zoom=Math.exp(Math.log(80)*u);palm(1,0,2.875/2.35*zoom);if(u>.65)host.classList.add('covered');}
