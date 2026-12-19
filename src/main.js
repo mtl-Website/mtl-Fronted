@@ -10,15 +10,16 @@ const ps=Array.from({length:7},()=>{const p=make();p.setAttribute('fill','#000')
 let frame,hide,watchdog;
 function run(){
  cancelAnimationFrame(frame);clearTimeout(hide);clearTimeout(watchdog);host.hidden=false;host.classList.remove('done','covered');site.classList.remove('entering');site.inert=true;
- const start=performance.now();
+ let start=null;
  function finish(){cancelAnimationFrame(frame);clearTimeout(watchdog);host.classList.add('covered','done');site.inert=false;site.classList.add('entering');hide=setTimeout(()=>host.hidden=true,350)}
- watchdog=setTimeout(finish,10000);
+ watchdog=setTimeout(finish,15000);
  function tick(now){try{
+ if(start===null)start=now;
  const t=(now-start)/1000;g.removeAttribute('transform');ps.forEach(p=>{p.removeAttribute('d');p.removeAttribute('transform')});
  const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
  function letters(pairs,u,a,b){
  const boxes=pairs.map((p,i)=>{const el=ps[i];el.setAttribute('d',draw(p,u));el.removeAttribute('transform');return el.getBBox()});
- const gap=innerWidth<600?14:12;
+ const gap=innerWidth<600?5:4;
  const active=boxes.map((box,i)=>({box,i,weight:Math.min(1,box.width/20)}));
  const width=active.reduce((sum,o,i)=>sum+o.box.width+(i?gap*Math.min(o.weight,active[i-1].weight):0),0);
  let cursor=-width/2;
@@ -37,4 +38,4 @@ function run(){
  if(t>=8.55){finish();return}frame=requestAnimationFrame(tick)
  }catch(error){console.error(error);finish()}}frame=requestAnimationFrame(tick)
 }
-document.querySelector('#replay').onclick=document.querySelector('#replay-top').onclick=()=>{window.scrollTo(0,0);run()};window.addEventListener('pageshow',e=>{if(e.persisted)run()});run();
+document.querySelector('#replay').onclick=document.querySelector('#replay-top').onclick=()=>{window.scrollTo(0,0);run()};window.addEventListener('pageshow',()=>run());if(document.readyState==='complete')run();
