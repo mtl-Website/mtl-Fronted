@@ -4,17 +4,18 @@ const ns='http://www.w3.org/2000/svg',g=document.querySelector('#motion'),host=d
 // Original hand contour, with a continuous radial contraction into a rounded fist.
 const hp=shapes.hand[0];const fistPath=make();fistPath.setAttribute('d','M-34 -8 C-34 -20 -25 -27 -12 -26 C-5 -31 6 -31 13 -27 C27 -29 34 -20 35 -8 C39 8 30 25 17 27 C4 30 -15 29 -25 23 C-34 17 -37 5 -34 -8 Z');g.append(fistPath);const fl=fistPath.getTotalLength();let fp=Array.from({length:64},(_,i)=>{const p=fistPath.getPointAtLength(fl*i/64);return [p.x,p.y]});fistPath.remove();const area=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0]},0);if(area(fp)*area(hp)<0)fp.reverse();const fist=align(hp,fp);
 const ps=Array.from({length:7},()=>{const p=make();p.setAttribute('fill','#000');p.setAttribute('fill-rule','evenodd');g.append(p);return p});
-let frame,hide;
+let frame,hide,watchdog;
 function run(){
- cancelAnimationFrame(frame);clearTimeout(hide);host.hidden=false;host.classList.remove('done','covered');site.classList.remove('entering');site.inert=true;
+ cancelAnimationFrame(frame);clearTimeout(hide);clearTimeout(watchdog);host.hidden=false;host.classList.remove('done','covered');site.classList.remove('entering');site.inert=true;
  const start=performance.now();
- function finish(){host.classList.add('covered','done');site.inert=false;site.classList.add('entering');hide=setTimeout(()=>host.hidden=true,350)}
- function tick(now){
+ function finish(){cancelAnimationFrame(frame);clearTimeout(watchdog);host.classList.add('covered','done');site.inert=false;site.classList.add('entering');hide=setTimeout(()=>host.hidden=true,350)}
+ watchdog=setTimeout(finish,10000);
+ function tick(now){try{
  const t=(now-start)/1000;g.removeAttribute('transform');ps.forEach(p=>{p.removeAttribute('d');p.removeAttribute('transform')});
  const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
  function letters(pairs,u,a,b){
  const boxes=pairs.map((p,i)=>{const el=ps[i];el.setAttribute('d',draw(p,u));el.removeAttribute('transform');return el.getBBox()});
- const gap=12;
+ const gap=22;
  const width=boxes.reduce((sum,b)=>sum+b.width,0)+gap*Math.max(0,boxes.length-1);
  let cursor=-width/2;
  boxes.forEach((box,i)=>{ps[i].setAttribute('transform','translate('+(cursor-box.x)+' 0)');cursor+=box.width+gap});
@@ -28,6 +29,6 @@ function run(){
  else if(t<7.8){const u=ease((t-7)/.8);const pts=hp.map(([x,y],i)=>{const delay=Math.max(0,Math.min(.32,(x+55)/110*.32));const v=ease((u-delay)/(1-delay));return [x+(fist[i][0]-x)*v,y+(fist[i][1]-y)*v]});ps[0].setAttribute('d',curve(pts));g.setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+') scale('+(3.525-.65*u)+')');}
  else if(t<8.55){const i=Math.min(videoFrames.length-1,Math.floor(t*60));ps[0].setAttribute('d',videoFrames[i]);ps[0].setAttribute('transform','translate(-960 -540)');}
  if(t>=8.55){finish();return}frame=requestAnimationFrame(tick)
- }frame=requestAnimationFrame(tick)
+ }catch(error){console.error(error);finish()}}frame=requestAnimationFrame(tick)
 }
-document.querySelector('#replay').onclick=document.querySelector('#replay-top').onclick=()=>{window.scrollTo(0,0);run()};run();
+document.querySelector('#replay').onclick=document.querySelector('#replay-top').onclick=()=>{window.scrollTo(0,0);run()};window.addEventListener('pageshow',e=>{if(e.persisted)run()});run();
