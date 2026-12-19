@@ -12,7 +12,13 @@ function run(){
  function tick(now){
  const t=(now-start)/1000;g.removeAttribute('transform');ps.forEach(p=>{p.removeAttribute('d');p.removeAttribute('transform')});
  const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
- function letters(pairs,u,a,b){pairs.forEach((p,i)=>{ps[i].setAttribute('d',draw(p,u));ps[i].setAttribute('transform','translate('+((a[i]||0)*(1-u)+(b[i]||0)*u)+' 0)')})}
+ function letters(pairs,u,a,b){
+ const boxes=pairs.map((p,i)=>{const el=ps[i];el.setAttribute('d',draw(p,u));el.removeAttribute('transform');return el.getBBox()});
+ const gap=12;
+ const width=boxes.reduce((sum,b)=>sum+b.width,0)+gap*Math.max(0,boxes.length-1);
+ let cursor=-width/2;
+ boxes.forEach((box,i)=>{ps[i].setAttribute('transform','translate('+(cursor-box.x)+' 0)');cursor+=box.width+gap});
+ }
  function palm(u,angle=0,zoom=1){ps[0].setAttribute('d',curve(hp.map((p,i)=>[p[0]*(1-u)+fist[i][0]*u,p[1]*(1-u)+fist[i][1]*u])));g.setAttribute('transform','rotate('+angle+') scale('+(2.35*zoom)+')')}
  if(t<2){const n=t*12,j=Math.min(23,Math.floor(n));letters(trans[j],ease(n-j),three,three)}
  else if(t<2.8)letters(heldM,0,three,three);
