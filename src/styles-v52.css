@@ -1,0 +1,38 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000;color:#f3efe5;font:16px system-ui,sans-serif}a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:24px 5vw;border-bottom:1px solid}header>a{font-size:32px;font-weight:900;text-decoration:none}nav{display:flex;gap:clamp(12px,3vw,40px)}section{padding:8vw 5vw;border-bottom:1px solid}#home{min-height:85svh;display:grid;place-content:center;text-align:center}h1{font-size:clamp(100px,30vw,420px);letter-spacing:-.1em;line-height:.85;margin:24px 0 48px}h2{font-size:clamp(40px,8vw,100px);margin:0 0 32px}article{border-top:1px solid;padding:24px 0}#bio{max-width:65ch;font-size:clamp(20px,3vw,36px)}#intro{position:fixed;inset:0;z-index:10;background:#e7e5d9;display:grid;place-items:center;overflow:hidden;transition:opacity .35s}#intro.done{opacity:0;pointer-events:none}#intro[hidden]{display:none}svg{width:100%;height:100%;display:block}button{color:inherit;font:inherit;background:none;border:1px solid;padding:10px 16px;cursor:pointer} @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}#site{opacity:1}#site.entering{animation:reveal .65s ease both}@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}#intro.covered{background:#000}#intro.covered svg{visibility:hidden}
+/* Keep the intro background independent of artwork scaling. */
+html,body,#site{background-color:#000}#site{min-height:100svh}#intro{background-color:#e7e5d9;isolation:isolate;width:100%;height:100%;height:100dvh}#intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background-color:transparent}#intro.covered{background-color:#000}#intro.covered svg{visibility:hidden}
+
+/* Preserve authored palette under browser automatic darkening. */
+:root{color-scheme:only light}#intro{color-scheme:only light;background-color:#e7e5d9}#intro.covered{background-color:#000}#site{color-scheme:dark;background-color:#000;color:#f3efe5}
+
+/* Soft peripheral vignette and subtle paper grain, independent of vector artwork. */
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(83,73,55,.13) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z' opacity='.14'/%3E%3C/svg%3E");box-shadow:inset 0 0 65px rgba(65,55,40,.09);opacity:.55}#intro.covered::after{display:none}#intro svg{shape-rendering:geometricPrecision}
+
+#intro{height:100%;height:100dvh;touch-action:none}#intro svg{width:100%;height:100%;max-width:100%;max-height:100%}body:has(#intro:not([hidden]):not(.done)){overflow:hidden}nav{flex-wrap:wrap}#home{overflow:hidden} @media(max-width:600px){header{gap:12px;flex-wrap:wrap}nav{gap:16px}section{padding:48px 5vw}h1{font-size:clamp(80px,30vw,180px)}}
+
+/* CRT screen texture: viewport anchored, never scaled with the SVG artwork. */
+#intro{--crt-pitch:3px;--crt-opacity:.24}
+#intro::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--crt-opacity);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) .65px,transparent 1px,transparent var(--crt-pitch)),repeating-linear-gradient(90deg,rgba(110,45,45,.18) 0px,rgba(45,110,75,.15) 1px,rgba(45,65,130,.15) 2px,transparent 3px);background-size:auto;mix-blend-mode:multiply}
+#intro::after{z-index:1}
+#intro.covered::before{display:none}
+@media(max-width:599px){#intro{--crt-pitch:2px;--crt-opacity:.19}}
+@media(min-width:600px) and (max-width:1099px){#intro{--crt-pitch:2.5px;--crt-opacity:.22}}
+@media(min-width:1920px){#intro{--crt-pitch:3.5px;--crt-opacity:.24}}
+@media(min-resolution:2dppx){#intro::before{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) .5px,transparent .75px,transparent var(--crt-pitch)),repeating-linear-gradient(90deg,rgba(110,45,45,.18) 0px,rgba(45,110,75,.15) .7px,rgba(45,65,130,.15) 1.4px,transparent 2px)}}
+
+/* Analog optical softness, independent of the animation transforms. */
+#intro{--optical-blur:.85px;--halo:1.7px}
+#intro svg{filter:blur(var(--optical-blur)) drop-shadow(0 0 var(--halo) rgba(0,0,0,.28))}
+@media(max-width:599px){#intro{--optical-blur:.55px;--halo:1px}}
+@media(min-width:600px) and (max-width:1099px){#intro{--optical-blur:.7px;--halo:1.3px}}
+@media(min-width:1920px){#intro{--optical-blur:1.1px;--halo:2px}}
+#intro.covered svg{filter:none}
+
+/* Peripheral optical bloom: retain a sharp core, diffuse only outside the silhouette. */
+#intro{--edge-near:2px;--edge-far:6px;--edge-wide:12px}
+#intro svg{filter:drop-shadow(0 0 var(--edge-near) rgba(0,0,0,.34)) drop-shadow(0 0 var(--edge-far) rgba(0,0,0,.19)) drop-shadow(0 0 var(--edge-wide) rgba(0,0,0,.09))}
+@media(max-width:599px){#intro{--edge-near:1px;--edge-far:3px;--edge-wide:6px}}
+@media(min-width:600px) and (max-width:1099px){#intro{--edge-near:1.5px;--edge-far:4.5px;--edge-wide:9px}}
+@media(min-width:1920px){#intro{--edge-near:2.5px;--edge-far:8px;--edge-wide:16px}}
+@media(min-width:2560px){#intro{--edge-near:3px;--edge-far:10px;--edge-wide:20px}}
+#intro.covered svg{filter:none}
