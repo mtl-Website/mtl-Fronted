@@ -1,20 +1,26 @@
+import {contours} from './vector-data.js';
 const NS='http://www.w3.org/2000/svg';
-const hand='M-35 85 Q-70 45 -78 5 Q-85 -12 -70 -17 Q-58 -20 -42 4 L-42 -66 Q-42 -82 -28 -82 Q-15 -82 -15 -66 L-15 -95 Q-15 -110 0 -110 Q15 -110 15 -95 L15 -76 Q15 -91 29 -91 Q43 -91 43 -76 L43 -48 Q43 -62 57 -62 Q71 -62 71 -48 L71 25 Q71 62 38 85 Z';
-const fist='M-65 48 Q-78 20 -75 -12 Q-75 -42 -50 -46 Q-35 -60 -15 -48 Q5 -65 23 -49 Q48 -60 62 -35 Q78 -15 70 25 Q65 60 35 75 L-35 75 Q-55 70 -65 48 Z';
+const shapes=Object.fromEntries(Object.entries(contours).map(([k,v])=>[k,v.split(';').map(s=>{const n=s.split(',').map(Number);return Array.from({length:n.length/2},(_,i)=>[n[2*i],n[2*i+1]])})]));
+const zero=Array.from({length:32},()=>[0,0]);
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function curve(p){return 'M'+p[0].join(' ')+p.map((a,i)=>{const prev=p[(i+p.length-1)%p.length],b=p[(i+1)%p.length],next=p[(i+2)%p.length];return 'C'+[a[0]+(b[0]-prev[0])/6,a[1]+(b[1]-prev[1])/6,b[0]-(next[0]-a[0])/6,b[1]-(next[1]-a[1])/6,...b].map(v=>v.toFixed(2)).join(' ')}).join('')+'Z'}
+function align(a,b){if(a===zero||b===zero)return b;let best=b,cost=Infinity;for(let j=0;j<32;j++){const q=b.map((_,i)=>b[(i+j)%32]);const d=q.reduce((s,p,i)=>s+(p[0]-a[i][0])**2+(p[1]-a[i][1])**2,0);if(d<cost){cost=d;best=q}}return best}
+function pair(a,b){return Array.from({length:2},(_,i)=>{const p=shapes[a]?.[i]||zero,q=shapes[b]?.[i]||zero;return [p,align(p,q)]})}
+function draw(pairs,t){return pairs.map(([a,b])=>curve(a.map((p,i)=>[p[0]+(b[i][0]-p[0])*t,p[1]+(b[i][1]-p[1])*t]))).join('')}
+const words=['mle','wbs','eti','slm','bwe','ist','mwb','els','tbi','wme','slt','bim','ewl','tse','mib','lws','bet','ism','wlt','seb','mil','twe','bls','wim','mtl'];
+const fist='M-42 24 Q-55 5 -46 -19 Q-40 -33 -25 -28 Q-12 -39 0 -29 Q15 -40 28 -28 Q47 -32 48 -8 L43 25 Q35 48 0 48 Q-30 48 -42 24Z';
 export function runIntro(host,finish){
-const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-960 -540 1920 1080');svg.setAttribute('aria-hidden','true');svg.classList.add('motion-svg');host.replaceChildren(svg);
-const group=document.createElementNS(NS,'g');svg.append(group);
-const label=document.createElementNS(NS,'text');label.setAttribute('text-anchor','middle');label.setAttribute('dominant-baseline','central');label.setAttribute('font-size','150');label.setAttribute('font-weight','900');group.append(label);
-const path=document.createElementNS(NS,'path');path.setAttribute('fill','currentColor');group.append(path);
-const states=['akx','bry','csz','dfn','egp','hqu','ivj','lwo','nse','vti','zab','qfc','rgh','jkd','opx','yuv','sbn','cwi','fqe','gmr','xlh','paz','nse','vti'];
-const start=performance.now();let frame;const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function tick(now){const t=(now-start)/1000;let scale=1,angle=0;label.textContent='';path.removeAttribute('d');
-if(t<2){const n=t*12;label.textContent=states[Math.min(23,Math.floor(n))];scale=1-.10*Math.sin(Math.PI*(n%1));}
-else if(t<2.8){label.textContent='mtl';}
-else if(t<4.9){label.textContent='website';scale=t>4.45?1-.85*ease((t-4.45)/.45):1;}
-else if(t<6.9){path.setAttribute('d',hand);scale=.2+.8*ease((t-4.9)/.25);angle=18*Math.sin((t-4.9)*Math.PI*2.2)*ease((t-4.9)/.25);}
-else{path.setAttribute('d',fist);scale=t<7.5?1-.12*ease((t-6.9)/.6):.88+30*ease((t-7.5)/.65);}
-group.setAttribute('transform','rotate('+angle+') scale('+scale+')');
-if(t>=8.15){finish();return;}frame=requestAnimationFrame(tick);}
-frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
-}
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-960 -540 1920 1080');svg.classList.add('motion-svg');svg.setAttribute('aria-hidden','true');host.replaceChildren(svg);
+const g=document.createElementNS(NS,'g');svg.append(g);const paths=Array.from({length:7},()=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','currentColor');g.append(p);return p});
+const transitions=words.slice(0,-1).map((w,i)=>Array.from(w,(c,j)=>pair(c,words[i+1][j])));const web=Array.from('website',(c,i)=>pair('mtl'[i]||'',c));const gather=Array.from('website',(c,i)=>pair(c,i===3?'hand':''));
+let frame;const start=performance.now();function tick(now){const t=(now-start)/1000;g.removeAttribute('transform');for(const p of paths){p.removeAttribute('d');p.removeAttribute('transform')}
+function letters(pairs,u,from,to){pairs.forEach((p,i)=>{paths[i].setAttribute('d',draw(p,u));paths[i].setAttribute('transform','translate('+((from[i]||0)*(1-u)+(to[i]||0)*u)+' 0)')})}
+const three=[-112,0,112],seven=[-330,-220,-110,0,110,220,330];
+if(t<2){const n=t*12,k=Math.min(23,Math.floor(n));letters(transitions[k],ease(n-k),three,three)}
+else if(t<2.8)letters(Array.from('mtl',c=>pair(c,c)),0,three,three);
+else if(t<3.7)letters(web,ease((t-2.8)/.9),three,seven);
+else if(t<4.9)letters(Array.from('website',c=>pair(c,c)),0,seven,seven);
+else if(t<5.35)letters(gather,ease((t-4.9)/.45),seven,[]);
+else if(t<7){paths[0].setAttribute('d',draw(pair('hand','hand'),0));g.setAttribute('transform','rotate('+18*Math.sin((t-5.35)*Math.PI*2.4)+')')}
+else{paths[0].setAttribute('d',fist);const z=.95+65*ease((t-7.5)/.65);g.setAttribute('transform','scale('+z+')')}
+if(t>=8.15){finish();return}frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)}
