@@ -11,7 +11,7 @@ function draw(pairs,t){return pairs.map(([a,b])=>curve(a.map((p,i)=>[p[0]+(b[i][
 const words=['mle','wbs','eti','slm','bwe','ist','mwb','els','tbi','wme','slt','bim','ewl','tse','mib','lws','bet','ism','wlt','seb','mil','twe','bls','wim','mtl'];
 const fist='M-42 24 Q-55 5 -46 -19 Q-40 -33 -25 -28 Q-12 -39 0 -29 Q15 -40 28 -28 Q47 -32 48 -8 L43 25 Q35 48 0 48 Q-30 48 -42 24Z';
 export function runIntro(host,finish){
-const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-960 -540 1920 1080');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.classList.add('motion-svg');svg.setAttribute('aria-hidden','true');host.replaceChildren(svg);
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-960 -540 1920 1080');svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.classList.add('motion-svg');svg.setAttribute('aria-hidden','true');host.replaceChildren(svg);
 const g=document.createElementNS(NS,'g');svg.append(g);const paths=Array.from({length:7},()=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','currentColor');g.append(p);return p});
 const transitions=words.slice(0,-1).map((w,i)=>Array.from(w,(c,j)=>pair(c,words[i+1][j])));const web=Array.from('website',(c,i)=>pair(({0:'m',3:'t',6:'l'})[i]||'',c));const gather=Array.from('website',(c,i)=>pair(c,i===3?'hand':''));
 const heldM=Array.from('mtl',c=>pair(c,c)),heldWeb=Array.from('website',c=>pair(c,c)),heldHand=draw(pair('hand','hand'),0);let frame;const start=performance.now();function tick(now){const t=(now-start)/1000;g.removeAttribute('transform');for(const p of paths){p.removeAttribute('d');p.removeAttribute('transform')}
@@ -24,4 +24,4 @@ else if(t<4.9)letters(heldWeb,0,seven,seven);
 else if(t<5.35)letters(gather,ease((t-4.9)/.45),seven,[]);
 else if(t<7){paths[0].setAttribute('d',heldHand);g.setAttribute('transform','rotate('+18*Math.sin((t-5.35)*Math.PI*2.4)+')')}
 else{paths[0].setAttribute('d',fist);const z=.95+65*ease((t-7.5)/.65);g.setAttribute('transform','scale('+z+')')}
-if(t>=8.15){finish();return}frame=requestAnimationFrame(safeTick)}function safeTick(now){try{tick(now)}catch(error){console.error('MTL intro:',error);finish()}}frame=requestAnimationFrame(safeTick);return()=>cancelAnimationFrame(frame)}
+if(t>=8.15){host.classList.add('covered');finish();return}frame=requestAnimationFrame(safeTick)}function safeTick(now){try{tick(now)}catch(error){console.error('MTL intro:',error);finish()}}frame=requestAnimationFrame(safeTick);return()=>cancelAnimationFrame(frame)}
