@@ -19,7 +19,8 @@ function run(){
  const three=[-83,0,83],seven=[-249,-166,-83,0,83,166,249];
  function letters(pairs,u,a,b){
  const boxes=pairs.map((p,i)=>{const el=ps[i];el.setAttribute('d',draw(p,u));el.removeAttribute('transform');return el.getBBox()});
- const gap=innerWidth<600?5:4;
+ const compact=pairs===heldM||pairs===heldW||pairs===web;
+ const gap=compact?(innerWidth<600?2.5:2):(innerWidth<600?5:4);
  const active=boxes.map((box,i)=>({box,i,weight:Math.min(1,box.width/20)}));
  const width=active.reduce((sum,o,i)=>sum+o.box.width+(i?gap*Math.min(o.weight,active[i-1].weight):0),0);
  let cursor=-width/2;
