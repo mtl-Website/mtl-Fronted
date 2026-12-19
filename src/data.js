@@ -1,0 +1,1 @@
+export const profile={bio:"A personal space for design, motion and creative experiments."}; export const projects=[{title:"MTL Motion Identity",description:"Typography / Motion"}];
