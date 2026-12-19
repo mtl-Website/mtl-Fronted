@@ -18,7 +18,7 @@ jobs:
       - name: Validate JavaScript and prepare site
         run: |
           node --input-type=module --check < src/main.js
-          node --input-type=module --check < src/data.js
+          for file in src/*.js; do node --input-type=module --check < "$file"; done
           mkdir -p _site
           cp index.html _site/
           cp -r src _site/
