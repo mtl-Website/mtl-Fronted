@@ -1,4 +1,4 @@
-import {handoff,cancelHandoff} from "./handoff.js";
+import {handoff,cancelHandoff} from "./handoff.js?v=156";
 import raw from '../svg-originals.js';
 import mobile from '../layouts/mobile.js';
 import tablet from '../layouts/tablet.js';
