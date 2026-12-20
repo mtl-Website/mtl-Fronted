@@ -41,3 +41,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 
 /* V157: amber links only, black body copy. */
 #home{color:#111}#home a,#home a:hover,#home a:active{color:#D99A20}#home .main-menu a:last-child{max-width: min(34ch,48vw);text-align:right;line-height:1.12;transform:translateY(1em)}#home .main-menu a:last-child:hover{transform:translateY(calc(1em - 2px)) rotate(-1deg)}#home .main-menu a:last-child:active{transform:translateY(1em) scale(.94)}@media(max-aspect-ratio:4/5){#home .main-menu a:last-child{max-width:46vw}}@media(prefers-reduced-motion:reduce){#home .main-menu a:last-child:hover,#home .main-menu a:last-child:active{transform:translateY(1em)}}
+
+/* V158: archive sits one blank line above introduction. */
+#home .main-menu a:only-child{max-width:none;line-height:1;transform:none}#home .main-menu a:only-child:hover{transform:translateY(-2px) rotate(-1deg)}#home .main-menu a:only-child:active{transform:scale(.94)}#home .home-statement .archive-line{margin:0 0 1.02em;color:#111}#home .home-statement .archive-line+p{margin-top:0}@media(prefers-reduced-motion:reduce){#home .main-menu a:only-child:hover,#home .main-menu a:only-child:active{transform:none}}
