@@ -32,3 +32,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 
 /* V154: tactile red-link animation, no layout shift. */
 #home a{display:inline-block;transform-origin:center;transition:transform .18s ease,color .18s ease,text-underline-offset .18s ease}#home a:active{transform:scale(.94);color:#850000}#home a:focus-visible{transform:translateY(-2px);text-underline-offset:.24em}@media(hover:hover){#home a:hover{transform:translateY(-2px) rotate(-1deg);color:#a00000;text-underline-offset:.24em}}@media(prefers-reduced-motion:reduce){#home a{transition:none}#home a:hover,#home a:active,#home a:focus-visible{transform:none}}
+
+/* V155: shared element landing, reveal text only after landing. */
+#site.handoff{opacity:1;visibility:visible;animation:none}#site.handoff .home-hand,#site.handoff .main-menu,#site.handoff .home-statement{visibility:hidden}.punch-handoff{position:fixed;z-index:30;object-fit:contain;object-position:left center;transform-origin:center;pointer-events:none;will-change:transform}#site.entering{animation:none}
