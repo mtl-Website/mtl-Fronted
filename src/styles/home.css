@@ -23,3 +23,9 @@
 /* V152: desktop typography at 67%; keep layout within viewport. */
 @media(min-width:1101px) and (pointer:fine){#home .main-menu,#home .home-statement{font-size:clamp(9.38px,.9045vw,17.42px)}}
 html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
+
+/* V153: enlarge home typography by 40% relative to V152. */
+#home .main-menu,#home .home-statement{font-size:clamp(19.6px,1.89vw,36.4px)}
+@media(min-width:1101px) and (pointer:fine){#home .main-menu,#home .home-statement{font-size:clamp(13.132px,1.2663vw,24.388px)}}
+@media(max-aspect-ratio:4/5){#home .home-statement{font-size:clamp(22.4px,5.88vw,36.4px);max-width:90%;overflow-wrap:anywhere}#home .main-menu{height:40%}}
+@media(max-height:420px) and (min-aspect-ratio:4/5){#home .home-statement{font-size:clamp(16.8px,5.88dvh,26.6px)}#home .main-menu{font-size:25.2px}}
