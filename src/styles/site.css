@@ -68,3 +68,5 @@
 
 /* V142: vivid red intro foreground only. */
 #intro{--intro-accent:#ff2020}#intro #motion path{fill:var(--intro-accent)}#intro .intro-caption{color:var(--intro-accent)}
+
+body{font-family:"Courier New",Courier,monospace;font-weight:700}
