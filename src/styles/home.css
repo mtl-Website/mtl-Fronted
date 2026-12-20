@@ -38,3 +38,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 
 /* V156: clean yellow typography and interactions. */
 #home,#home a,#home a:hover,#home a:active{color:#ffdc25}#home a:active{opacity:.75}#home::after{display:none}
+
+/* V157: amber links only, black body copy. */
+#home{color:#111}#home a,#home a:hover,#home a:active{color:#D99A20}#home .main-menu a:last-child{max-width: min(34ch,48vw);text-align:right;line-height:1.12;transform:translateY(1em)}#home .main-menu a:last-child:hover{transform:translateY(calc(1em - 2px)) rotate(-1deg)}#home .main-menu a:last-child:active{transform:translateY(1em) scale(.94)}@media(max-aspect-ratio:4/5){#home .main-menu a:last-child{max-width:46vw}}@media(prefers-reduced-motion:reduce){#home .main-menu a:last-child:hover,#home .main-menu a:last-child:active{transform:translateY(1em)}}
