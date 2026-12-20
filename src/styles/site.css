@@ -61,5 +61,3 @@
 .intro-caption{font-weight:500;font-size:clamp(10px,1.65vmin,21px)}.intro-caption.top{font-size:clamp(10px,min(1.65vmin,3.5vw),21px)}
 
 
-/* Static angular samples approximate AE Spin blur without a full-screen filter. */
-.motion-finish{filter:url(#motion-finish)}.motion-spin{pointer-events:none}#intro.punching .motion-finish{filter:none}#intro.punching .motion-spin{display:none}@media(max-width:600px),(pointer:coarse){.motion-spin:nth-of-type(1),.motion-spin:nth-of-type(4){display:none}.motion-finish{filter:none}}
