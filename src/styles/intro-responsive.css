@@ -1,0 +1,2 @@
+/* V140: larger intro captions on desktop only. */
+@media(min-width:1101px) and (pointer:fine){#intro .intro-caption{font-size:clamp(14px,2.15vmin,27px)}}
