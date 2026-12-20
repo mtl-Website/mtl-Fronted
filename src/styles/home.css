@@ -29,3 +29,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 @media(min-width:1101px) and (pointer:fine){#home .main-menu,#home .home-statement{font-size:clamp(13.132px,1.2663vw,24.388px)}}
 @media(max-aspect-ratio:4/5){#home .home-statement{font-size:clamp(22.4px,5.88vw,36.4px);max-width:90%;overflow-wrap:anywhere}#home .main-menu{height:40%}}
 @media(max-height:420px) and (min-aspect-ratio:4/5){#home .home-statement{font-size:clamp(16.8px,5.88dvh,26.6px)}#home .main-menu{font-size:25.2px}}
+
+/* V154: tactile red-link animation, no layout shift. */
+#home a{display:inline-block;transform-origin:center;transition:transform .18s ease,color .18s ease,text-underline-offset .18s ease}#home a:active{transform:scale(.94);color:#850000}#home a:focus-visible{transform:translateY(-2px);text-underline-offset:.24em}@media(hover:hover){#home a:hover{transform:translateY(-2px) rotate(-1deg);color:#a00000;text-underline-offset:.24em}}@media(prefers-reduced-motion:reduce){#home a{transition:none}#home a:hover,#home a:active,#home a:focus-visible{transform:none}}
