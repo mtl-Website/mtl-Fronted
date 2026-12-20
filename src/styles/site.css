@@ -17,7 +17,7 @@
 /* V88 geometry and motion, new palette. */
 #intro:not(.covered){background:#000}#motion path{fill:#e0b212}#intro-pencil{z-index:2}
 
-#motion path{fill:#ffdc25}#intro:not(.covered)::after{content:'';display:block;position:absolute;inset:0;z-index:3;pointer-events:none;background:url('../pencil-grain-v96.svg') repeat;opacity:.12;mix-blend-mode:soft-light}#intro.covered::after{display:none}
+#motion path{fill:#f3efe5}#intro:not(.covered)::after{content:'';display:block;position:absolute;inset:0;z-index:3;pointer-events:none;background:url('../pencil-grain-v96.svg') repeat;opacity:.12;mix-blend-mode:soft-light}#intro.covered::after{display:none}
 
 #intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;opacity:.55}#intro.covered #intro-video,#intro.done #intro-video{visibility:hidden}
 
@@ -35,7 +35,7 @@
 
 
 /* Soft analog TV finish, static grain and scanlines. */
-#motion path{fill:#ffdc25}#intro svg{filter:blur(.65px)}#intro:not(.covered)::after{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.23) 0px,rgba(0,0,0,.23) 1px,transparent 1px,transparent 3px),url('../pencil-grain-v96.svg');background-size:auto,160px 160px;opacity:.28;mix-blend-mode:soft-light}#intro.punching svg{filter:none}@media(max-width:600px),(max-height:500px){#intro svg{filter:blur(.4px)}#intro:not(.covered)::after{opacity:.22;mix-blend-mode:normal}}#intro.covered svg{filter:none}
+#motion path{fill:#f3efe5}#intro svg{filter:blur(.65px)}#intro:not(.covered)::after{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.23) 0px,rgba(0,0,0,.23) 1px,transparent 1px,transparent 3px),url('../pencil-grain-v96.svg');background-size:auto,160px 160px;opacity:.28;mix-blend-mode:soft-light}#intro.punching svg{filter:none}@media(max-width:600px),(max-height:500px){#intro svg{filter:blur(.4px)}#intro:not(.covered)::after{opacity:.22;mix-blend-mode:normal}}#intro.covered svg{filter:none}
 
 /* Optical corner softness only; preserve the central artwork and video detail. */
 #intro svg,#intro.punching svg{filter:none}#intro .corner-softness{position:absolute;inset:0;z-index:4;pointer-events:none;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);mask-image:radial-gradient(ellipse at 50% 50%,transparent 0%,transparent 66%,#000 100%);-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 0%,transparent 66%,#000 100%)}#intro.covered .corner-softness,#intro.punching .corner-softness,#intro.done .corner-softness{display:none}@media(max-width:600px),(max-height:500px){#intro .corner-softness{backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}}
@@ -44,7 +44,7 @@
 #intro .background-scanlines{position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.23) 0px,rgba(0,0,0,.23) 1px,transparent 1px,transparent 3px);opacity:.65}#intro:not(.covered)::after{background-image:url('../pencil-grain-v96.svg');background-size:160px 160px}#intro.covered .background-scanlines,#intro.done .background-scanlines{display:none}#intro.video-fallback:not(.covered)::before{z-index:-1}#intro.video-fallback{isolation:isolate}
 
 /* Responsive intro captions, tightly tracked monospaced type. */
-.intro-caption{position:absolute;z-index:2;left:50%;transform:translateX(-50%);margin:0;color:#ffdc25;font-family:"Courier New",Courier,monospace;font-weight:400;font-size:clamp(13px,2.15vmin,28px);letter-spacing:-.075em;line-height:1;white-space:nowrap;pointer-events:none}.intro-caption.top{top:max(9dvh,env(safe-area-inset-top))}.intro-caption.bottom{bottom:max(9dvh,env(safe-area-inset-bottom))}#intro.covered .intro-caption,#intro.punching .intro-caption,#intro.done .intro-caption{visibility:hidden}@media(max-height:420px){.intro-caption.top{top:5dvh}.intro-caption.bottom{bottom:5dvh}}
+.intro-caption{position:absolute;z-index:2;left:50%;transform:translateX(-50%);margin:0;color:#f3efe5;font-family:"Courier New",Courier,monospace;font-weight:400;font-size:clamp(13px,2.15vmin,28px);letter-spacing:-.075em;line-height:1;white-space:nowrap;pointer-events:none}.intro-caption.top{top:max(9dvh,env(safe-area-inset-top))}.intro-caption.bottom{bottom:max(9dvh,env(safe-area-inset-bottom))}#intro.covered .intro-caption,#intro.punching .intro-caption,#intro.done .intro-caption{visibility:hidden}@media(max-height:420px){.intro-caption.top{top:5dvh}.intro-caption.bottom{bottom:5dvh}}
 
 #skip-intro{pointer-events:auto;cursor:pointer;border:0;background:none;text-decoration:underline;text-underline-offset:.18em;padding:12px 18px;min-height:44px;z-index:5;touch-action:manipulation}#skip-intro:focus-visible{outline:1px solid currentColor;outline-offset:2px}.intro-caption.top{max-width:90vw;font-size:clamp(13px,2.15vmin,28px)}
 
