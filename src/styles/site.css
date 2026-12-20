@@ -70,3 +70,6 @@
 #intro{--intro-accent:#ff2020}#intro #motion path{fill:var(--intro-accent)}#intro .intro-caption{color:var(--intro-accent)}
 
 body{font-family:"Courier New",Courier,monospace;font-weight:700}
+
+/* V148: preserve the full source framing on portrait screens. */
+@media(max-aspect-ratio:4/5){#intro #intro-video,#intro-background .intro-bg-image{object-fit:contain;object-position:center;background:#000}}
