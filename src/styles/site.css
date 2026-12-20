@@ -75,3 +75,6 @@ body{font-family:"Courier New",Courier,monospace;font-weight:700}
 
 /* V149: foreground analog texture; preserve background and motion timing. */
 #intro #motion{filter:url(#intro-analog)}
+
+/* V151: fine grain only, no TV scanlines in intro. */
+#intro .background-scanlines{display:none}#intro:not(.covered)::after{background-image:url("../pencil-grain-v96.svg");background-size:160px 160px}#intro #motion{filter:url(#intro-analog)}@media(pointer:coarse){#intro.punching #motion{filter:none}}
