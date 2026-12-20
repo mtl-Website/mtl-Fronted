@@ -83,4 +83,4 @@ body{font-family:"Courier New",Courier,monospace;font-weight:700}
 #intro.covered{background:#e00000}#intro.covered::before,#intro.covered::after{display:none}
 
 /* V156: clean yellow foreground. */
-#intro{--intro-accent:#ffdc25}#intro.covered{background:#ffdc25}#intro #motion{filter:none!important}#intro::after{display:none!important}
+#intro{--intro-accent:#D99A20}#intro.covered{background:#D99A20}#intro #motion{filter:none!important}#intro::after{display:none!important}
