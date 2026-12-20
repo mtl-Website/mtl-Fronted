@@ -19,3 +19,7 @@
 
 /* V148: imported raster background, preserve composition on narrow displays. */
 #home .home-shadow{display:block;object-position:center;z-index:-1}@media(max-aspect-ratio:4/5){#home .home-shadow{object-fit:contain;object-position:center;background:#f1f1f1}}
+
+/* V152: desktop typography at 67%; keep layout within viewport. */
+@media(min-width:1101px) and (pointer:fine){#home .main-menu,#home .home-statement{font-size:clamp(9.38px,.9045vw,17.42px)}}
+html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
