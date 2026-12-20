@@ -4,3 +4,6 @@
 /* V137: original monochrome flower background, loaded only after intro. */
 #home{position:relative;isolation:isolate}#site.entering #home::before{content:"";position:absolute;inset:0;z-index:-1;background:#000 url("../../assets/flower-bloom.webp") center/cover no-repeat;opacity:.55;pointer-events:none}#home .main-menu{position:relative;z-index:1}#home .main-menu a{background:rgba(41,41,41,.94)}@media(prefers-reduced-motion:reduce){#site.entering #home::before{background-image:none}}
 
+
+/* V144: editorial footer links, responsive and independent of intro. */
+#home .home-statement{position:absolute;z-index:2;left:50%;bottom:max(6dvh,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 32px);text-align:left;color:#f3efe5;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(18px,2.1vw,40px);line-height:.95;letter-spacing:-.04em}#home .home-statement a{color:#ff2020;text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.12em}#home .home-statement a:focus-visible{outline:2px solid currentColor;outline-offset:3px}#home .home-statement a:hover{color:#ff6565}@media(max-height:500px){#home .home-statement{font-size:clamp(14px,4dvh,22px);bottom:max(3dvh,env(safe-area-inset-bottom))}#home .main-menu{transform:translateY(-12dvh)}}
