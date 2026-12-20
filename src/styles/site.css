@@ -70,3 +70,6 @@
 
 /* V137: original monochrome flower background, loaded only after intro. */
 #home{position:relative;isolation:isolate}#site.entering #home::before{content:"";position:absolute;inset:0;z-index:-1;background:#000 url("../../assets/flower-bloom.webp") center/cover no-repeat;opacity:.55;pointer-events:none}#home .main-menu{position:relative;z-index:1}#home .main-menu a{background:rgba(41,41,41,.94)}@media(prefers-reduced-motion:reduce){#site.entering #home::before{background-image:none}}
+
+/* V140: larger intro captions on desktop only. */
+@media(min-width:1101px) and (pointer:fine){#intro .intro-caption{font-size:clamp(14px,2.15vmin,27px)}}
