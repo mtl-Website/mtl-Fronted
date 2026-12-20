@@ -59,3 +59,6 @@
 
 /* Smaller regular-weight intro labels across viewport sizes. */
 .intro-caption{font-weight:400;font-size:clamp(10px,1.65vmin,21px)}.intro-caption.top{font-size:clamp(10px,min(1.65vmin,3.5vw),21px)}
+
+/* V130: 15 percent larger captions with relaxed tracking. */
+.intro-caption{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:.015em;font-size:clamp(11.5px,1.8975vmin,24.15px)}.intro-caption.top{font-size:clamp(11.5px,min(1.8975vmin,4.025vw),24.15px)}
