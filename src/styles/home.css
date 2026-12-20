@@ -13,3 +13,6 @@
 @media(max-aspect-ratio:4/5){#home .home-hand{width:74%;height:55%;top:9%;left:2%}#home .home-shadow{object-position:58% center}#home .main-menu{height:48%;right:5%;top:4%}#home .home-statement{right:5%;bottom:max(5%,env(safe-area-inset-bottom));max-width:90%;font-size:clamp(16px,4.2vw,26px)}}
 @media(max-height:420px) and (min-aspect-ratio:4/5){#home .home-statement{font-size:clamp(12px,4.2dvh,19px);bottom:3%}#home .main-menu{font-size:18px;height:39%}}
 @media(prefers-reduced-motion:reduce){#site.entering .home-hand{animation:none}}
+
+/* V147: analog TV texture over raster background only. */
+#home::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.23) 0px,rgba(0,0,0,.23) 1px,transparent 1px,transparent 3px),url("../pencil-grain-v96.svg");background-size:auto,160px 160px;opacity:.28;mix-blend-mode:soft-light}#home .home-shadow{z-index:-1}#home .home-hand,#home .main-menu,#home .home-statement{z-index:1}@media(max-width:600px),(max-height:500px){#home::after{opacity:.22;mix-blend-mode:normal}}
