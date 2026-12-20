@@ -12,9 +12,9 @@ export async function handoff(host,site){
  const scale=Math.max(innerWidth/rect.width,innerHeight/rect.height)*6;
  const dx=innerWidth/2-(rect.left+rect.width/2),dy=innerHeight/2-(rect.top+rect.height/2);
  image.style.left=rect.left+'px';image.style.top=rect.top+'px';image.style.width=rect.width+'px';image.style.height=rect.height+'px';
- try{await image.decode();}catch{}
+ try{await Promise.race([image.decode(),new Promise(resolve=>setTimeout(resolve,120))]);}catch{}
  if(overlay!==image)return;
- motion=image.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},{transform:'translate(0,0) scale(1)'}],{duration:1050,easing:'cubic-bezier(.22,.8,.25,1)',fill:'both'});
+ motion=image.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},{transform:'translate(0,0) scale(1)'}],{duration:650,easing:'cubic-bezier(.16,.75,.24,1)',fill:'both'});
  host.hidden=true;
  try{await motion.finished}catch{}
  if(overlay===image)cancelHandoff();
