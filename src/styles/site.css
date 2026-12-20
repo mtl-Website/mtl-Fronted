@@ -65,11 +65,3 @@
 /* V135: no native video element on touch devices; reveal desktop video only after decoded playback. */
 #intro-background{position:absolute;inset:0;z-index:0;pointer-events:none;background:#000}#intro-background .intro-bg-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.35}#intro.covered #intro-background,#intro.done #intro-background{visibility:hidden}#intro-video::-webkit-media-controls,#intro-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none} 
 
-/* V136: minimal centered navigation, no legacy eye or tear interface. */
-#site,#home{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;border:0;background:#000}#home{display:grid;place-items:center;place-content:stretch;overflow:hidden}#home .main-menu{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(5px,1vmin,10px);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(14px,1.8vmin,20px);font-weight:500;line-height:1.2}#home .main-menu a{display:grid;place-items:center;background:#292929;color:#f3efe5;text-decoration:none;padding:5px 12px;min-width:5.5em;min-height:30px;border:0;border-radius:0;transition:background .15s,color .15s}#home .main-menu a:hover,#home .main-menu a:focus-visible{background:#f3efe5;color:#000}#home .main-menu a:focus-visible{outline:2px solid #f3efe5;outline-offset:3px}@media(pointer:coarse){#home .main-menu a{min-height:44px;min-width:88px}}@media(max-height:260px){#home .main-menu{gap:3px}#home .main-menu a{min-height:28px;padding:3px 10px}}
-
-/* V137: original monochrome flower background, loaded only after intro. */
-#home{position:relative;isolation:isolate}#site.entering #home::before{content:"";position:absolute;inset:0;z-index:-1;background:#000 url("../../assets/flower-bloom.webp") center/cover no-repeat;opacity:.55;pointer-events:none}#home .main-menu{position:relative;z-index:1}#home .main-menu a{background:rgba(41,41,41,.94)}@media(prefers-reduced-motion:reduce){#site.entering #home::before{background-image:none}}
-
-/* V140: larger intro captions on desktop only. */
-@media(min-width:1101px) and (pointer:fine){#intro .intro-caption{font-size:clamp(14px,2.15vmin,27px)}}
