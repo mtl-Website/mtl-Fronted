@@ -16,3 +16,6 @@
 
 /* V147: analog TV texture over raster background only. */
 #home::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.23) 0px,rgba(0,0,0,.23) 1px,transparent 1px,transparent 3px),url("../pencil-grain-v96.svg");background-size:auto,160px 160px;opacity:.28;mix-blend-mode:soft-light}#home .home-shadow{z-index:-1}#home .home-hand,#home .main-menu,#home .home-statement{z-index:1}@media(max-width:600px),(max-height:500px){#home::after{opacity:.22;mix-blend-mode:normal}}
+
+/* V148: imported raster background, preserve composition on narrow displays. */
+#home .home-shadow{display:block;object-position:center;z-index:-1}@media(max-aspect-ratio:4/5){#home .home-shadow{object-fit:contain;object-position:center;background:#f1f1f1}}
