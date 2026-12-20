@@ -35,3 +35,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 
 /* V155: shared element landing, reveal text only after landing. */
 #site.handoff{opacity:1;visibility:visible;animation:none}#site.handoff .home-hand,#site.handoff .main-menu,#site.handoff .home-statement{visibility:hidden}.punch-handoff{position:fixed;z-index:30;object-fit:contain;object-position:left center;transform-origin:center;pointer-events:none;will-change:transform}#site.entering{animation:none}
+
+/* V156: clean yellow typography and interactions. */
+#home,#home a,#home a:hover,#home a:active{color:#ffdc25}#home a:active{opacity:.75}#home::after{display:none}
