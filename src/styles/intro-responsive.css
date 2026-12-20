@@ -1,2 +1,6 @@
 /* V140: larger intro captions on desktop only. */
 @media(min-width:1101px) and (pointer:fine){#intro .intro-caption{font-size:clamp(14px,2.15vmin,27px)}}
+
+/* V146 typography */
+#intro .intro-caption{font-family:"Courier New",Courier,monospace;font-weight:700}
+@media(max-width:600px), (pointer:coarse) and (max-height:600px){#intro .intro-caption{font-size:clamp(13px,2.145vmin,27.3px)}}
