@@ -49,3 +49,5 @@
 #skip-intro{pointer-events:auto;cursor:pointer;border:0;background:none;text-decoration:underline;text-underline-offset:.18em;padding:12px 18px;min-height:44px;z-index:5;touch-action:manipulation}#skip-intro:focus-visible{outline:1px solid currentColor;outline-offset:2px}.intro-caption.top{max-width:90vw;font-size:clamp(13px,2.15vmin,28px)}
 
 .intro-caption.top{text-align:center;line-height:1.08}
+
+@font-face{font-family:Poppins;src:url("../../assets/fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}.intro-caption{font-family:Poppins,Arial,sans-serif;font-weight:400;letter-spacing:-.035em}.intro-caption.top{white-space:pre;font-size:clamp(10px,min(2.15vmin,3.5vw),28px)}
