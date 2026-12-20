@@ -78,3 +78,6 @@ body{font-family:"Courier New",Courier,monospace;font-weight:700}
 
 /* V151: fine grain only, no TV scanlines in intro. */
 #intro .background-scanlines{display:none}#intro:not(.covered)::after{background-image:url("../pencil-grain-v96.svg");background-size:160px 160px}#intro #motion{filter:url(#intro-analog)}@media(pointer:coarse){#intro.punching #motion{filter:none}}
+
+/* V155: red impact frame matches handoff asset. */
+#intro.covered{background:#e00000}#intro.covered::before,#intro.covered::after{display:none}
