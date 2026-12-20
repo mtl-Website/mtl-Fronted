@@ -17,11 +17,11 @@ function reveal(){
     const span=document.createElement('span');span.className='type-char';span.textContent=ch;
     fragment.append(span);
     span.animate([{opacity:0},{opacity:1}],{duration:1,delay:offset,fill:'backwards'});
-    offset+=ch===' '?12:34;
+    offset+=ch===' '?8:23;
    }
    node.replaceWith(fragment);
   }
-  offset+=100;
+  offset+=65;
  }
 }
 new MutationObserver(reveal).observe(site,{attributes:true,attributeFilter:['class']});
