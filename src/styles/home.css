@@ -44,3 +44,6 @@ html,body{max-width:100%;overflow-x:hidden}#home{touch-action:pan-y}
 
 /* V158: archive sits one blank line above introduction. */
 #home .main-menu a:only-child{max-width:none;line-height:1;transform:none}#home .main-menu a:only-child:hover{transform:translateY(-2px) rotate(-1deg)}#home .main-menu a:only-child:active{transform:scale(.94)}#home .home-statement .archive-line{margin:0 0 1.02em;color:#111}#home .home-statement .archive-line+p{margin-top:0}@media(prefers-reduced-motion:reduce){#home .main-menu a:only-child:hover,#home .main-menu a:only-child:active{transform:none}}
+
+/* V159: animate the actual home hand; keep it visible during handoff. */
+#site.handoff .home-hand{visibility:visible;z-index:3;animation:none;will-change:transform}#site.handoff .main-menu,#site.handoff .home-statement{visibility:hidden}
