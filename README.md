@@ -2,9 +2,6 @@
 
 Personal portfolio with full-screen motion intro and Projects, About, Contact.
 
-## Preview
-Run `python -m http.server 8000` and open http://localhost:8000.
-
 ## Editing
 - `src/data.js`: content
 - `src/styles.css`: design
